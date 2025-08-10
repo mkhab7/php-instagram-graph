@@ -1,0 +1,10 @@
+parameters:
+    level: 8
+    paths:
+        - src
+    excludePaths:
+        - tests
+    ignoreErrors:
+        - '#Call to an undefined method Mockery\\#'
+        - '#Cannot call method .* on Mockery\\#'
+    tmpDir: .phpstan

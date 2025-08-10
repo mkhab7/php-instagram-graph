@@ -1,0 +1,56 @@
+{
+    "name": "mkhab7/php-instagram-graph",
+    "description": "A modern PHP 8.4 SDK for Instagram Graph API with comprehensive features and clean architecture",
+    "keywords": ["instagram", "graph-api", "social-media", "api", "sdk", "php"],
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "mkhab7",
+            "email": "mkhab7@example.com"
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "guzzlehttp/guzzle": "^7.8",
+        "psr/http-client": "^1.0",
+        "psr/http-message": "^2.0",
+        "psr/log": "^3.0",
+        "symfony/validator": "^7.0",
+        "nesbot/carbon": "^3.0"
+    },
+    "require-dev": {
+        "pestphp/pest": "^3.0",
+        "phpunit/phpunit": "^11.0",
+        "mockery/mockery": "^1.6",
+        "phpstan/phpstan": "^2.0",
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "symfony/var-dumper": "^7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Mkhab7\\InstagramGraph\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Mkhab7\\InstagramGraph\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "test-coverage": "pest --coverage",
+        "analyse": "phpstan analyse",
+        "format": "php-cs-fixer fix"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
