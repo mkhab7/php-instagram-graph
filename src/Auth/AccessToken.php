@@ -19,7 +19,7 @@ readonly class AccessToken
         private ?int $expiresIn = null,
         private ?string $tokenType = 'Bearer',
         private array $scopes = [],
-        private ?string $userId = null,
+        private ?string|int $userId = null,
         private ?Carbon $createdAt = null
     ) {
         $this->expiresAt = $this->calculateExpirationTime();
@@ -45,7 +45,7 @@ readonly class AccessToken
      */
     public static function longLived(
         string $token,
-        ?string $userId = null,
+        ?string|int $userId = null,
         array $scopes = []
     ): self {
         return new self(
@@ -61,7 +61,7 @@ readonly class AccessToken
     /**
      * Create never-expiring token (for testing).
      */
-    public static function permanent(string $token, ?string $userId = null): self
+    public static function permanent(string $token, ?string|int $userId = null): self
     {
         return new self(
             token: $token,
@@ -116,7 +116,7 @@ readonly class AccessToken
     /**
      * Get user ID.
      */
-    public function getUserId(): ?string
+    public function getUserId(): ?string|int
     {
         return $this->userId;
     }
