@@ -212,7 +212,8 @@ class HttpClient
             'exception' => $e->getMessage(),
         ]);
 
-        if ($e->hasResponse()) {
+        // بررسی کن که Exception متد hasResponse رو داره
+        if (method_exists($e, 'hasResponse') && $e->hasResponse()) {
             $response = $e->getResponse();
             $statusCode = $response->getStatusCode();
             $content = $response->getBody()->getContents();
